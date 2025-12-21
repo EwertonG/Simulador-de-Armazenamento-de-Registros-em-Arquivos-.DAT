@@ -1,17 +1,27 @@
 def escolher_opcoes():
     tamanho_bloco = int(input("Informe o tamanho do bloco (em bytes): "))
 
-    modo = input("Selecione o modo de armazenamento:\n"
-                 "1) Registro de tamanho fixo\n"
-                 "2) Registro de tamanho variável\n"
-                 "Opção: ")
+    opcao = input(
+        "Selecione o modo de armazenamento:\n"
+        "1) Registro de tamanho fixo\n"
+        "2) Registro de tamanho variável\n"
+        "Opção: "
+    )
 
-    espalhar = False
-    if modo == "2":
-        submodo = input("Escolha:\n"
-                        "a) Contíguos\n"
-                        "b) Espalhados\n"
-                        "Opção: ").lower()
+    if opcao == "1":
+        modo = "fixo"
+        espalhar = False
+    elif opcao == "2":
+        modo = "variavel"
+        submodo = input(
+            "Escolha:\n"
+            "a) Contíguos\n"
+            "b) Espalhados\n"
+            "Opção: "
+        ).lower()
         espalhar = submodo == "b"
+    else:
+        print("Opção inválida!")
+        return escolher_opcoes()
 
     return tamanho_bloco, modo, espalhar

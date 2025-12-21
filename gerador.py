@@ -12,9 +12,8 @@ cursos = [
 ]
 
 def gerar_matricula():
-    letras = ''.join(random.choices(string.ascii_uppercase, k=3))
-    numeros = ''.join(random.choices(string.digits, k=6))
-    return letras + numeros
+    return ''.join(random.choices(string.ascii_uppercase, k=3)) + \
+           ''.join(random.choices(string.digits, k=6))
 
 def gerar_CA():
     return round(random.uniform(0, 10), 2)
@@ -28,17 +27,18 @@ def gerar_registro():
         "mae": fake.name_female(),
         "pai": fake.name_male(),
         "ano": fake.year(),
-        "ca": gerar_CA()
+        "ca": gerar_CA(),
+        "ativo": True
     }
 
 def tamanho_registro_fixo():
-    return 9 + 50 + 11 + 30 + 30 + 30 + 4 + 4
+    return 168
 
 def formatar_fixo(reg):
     def pad(s, size):
         return s.ljust(size, "#")[:size]
 
-    return (
+    texto = (
         pad(reg["matricula"], 9) +
         pad(reg["nome"], 50) +
         pad(reg["cpf"], 11) +
@@ -47,30 +47,21 @@ def formatar_fixo(reg):
         pad(reg["pai"], 30) +
         pad(str(reg["ano"]), 4) +
         pad(str(reg["ca"]), 4)
-    ).encode()
-
-def tamanho_variavel(reg):
-    texto = (
-        reg["matricula"] + "|" +
-        reg["nome"] + "|" +
-        reg["cpf"] + "|" +
-        reg["curso"] + "|" +
-        reg["mae"] + "|" +
-        reg["pai"] + "|" +
-        str(reg["ano"]) + "|" +
-        str(reg["ca"])
-    )
-    return len(texto.encode())
-
-def formatar_variavel(reg):
-    texto = (
-        reg["matricula"] + "|" +
-        reg["nome"] + "|" +
-        reg["cpf"] + "|" +
-        reg["curso"] + "|" +
-        reg["mae"] + "|" +
-        reg["pai"] + "|" +
-        str(reg["ano"]) + "|" +
-        str(reg["ca"])
     )
     return texto.encode()
+
+def formatar_variavel(reg):
+    texto = "|".join([
+        reg["matricula"],
+        reg["nome"],
+        reg["cpf"],
+        reg["curso"],
+        reg["mae"],
+        reg["pai"],
+        str(reg["ano"]),
+        str(reg["ca"])
+    ])
+    return texto.encode()
+
+def tamanho_variavel(reg):
+    return len(formatar_variavel(reg))
